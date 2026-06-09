@@ -4,7 +4,7 @@ const express = require('express')
 const connectDB = require('./app/config/db')
 // Routes
 const productRoutes = require('./app/routes/productRoutes')
-
+const memory_router = require('./app/routes/inMemoryRoute')
 
 
 // DB Connect
@@ -17,6 +17,7 @@ app.get('/',(req,res) => {
     res.send(`<h1>Welcome to the product management app</h1>`)
 })
 app.use('/api/v1/products',productRoutes)
+app.use('/api',memory_router)
 
 const PORT = process.env.PORT
 
